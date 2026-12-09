@@ -13,6 +13,7 @@ struct LeagueListView: View {
     // MARK: - Properties
 
     @StateObject private var viewModel = LeagueViewModel()
+    @StateObject private var searchViewModel = SearchViewModel()
 
     @State private var searchText = ""
 
@@ -24,10 +25,12 @@ struct LeagueListView: View {
 
         var result = viewModel.leagues
 
-        // Apply search filter
-        if !searchText.isEmpty {
+        // Apply debounced search
+        if !searchViewModel.debouncedSearchText.isEmpty {
             result = result.filter {
-                $0.strLeague.localizedCaseInsensitiveContains(searchText)
+                $0.strLeague.localizedCaseInsensitiveContains(
+                    searchViewModel.debouncedSearchText
+                )
             }
         }
 
@@ -50,7 +53,7 @@ struct LeagueListView: View {
             VStack(spacing: 0) {
 
                 // Search Field
-                TextField("Search leagues...", text: $searchText)
+                TextField("Search leagues...", text: $searchViewModel.searchText)
                     .textFieldStyle(.roundedBorder)
                     .padding(.horizontal)
 
@@ -87,7 +90,7 @@ struct LeagueListView: View {
                         Text(
                             showFavoritesOnly
                                 ? "No favorite leagues found"
-                                : searchText.isEmpty
+                            : searchViewModel.debouncedSearchText.isEmpty
                                     ? "No leagues available"
                                     : "No matching leagues found"
                         )

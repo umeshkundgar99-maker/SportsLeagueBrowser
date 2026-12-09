@@ -30,6 +30,8 @@
 		0432D22630C877AD0074344C /* LeagueDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0432D22530C877AD0074344C /* LeagueDetailView.swift */; };
 		0432D22930C8790D0074344C /* SportsLeagueModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0432D22730C8790D0074344C /* SportsLeagueModel.xcdatamodeld */; };
 		0432D22B30C87BAF0074344C /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0432D22A30C87BAF0074344C /* PersistenceController.swift */; };
+		04E0402F30C8FF5100C1C69A /* PlaceholderUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E0402E30C8FF5100C1C69A /* PlaceholderUser.swift */; };
+		04E0403130C909DE00C1C69A /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E0403030C909DE00C1C69A /* SearchViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +79,8 @@
 		0432D22530C877AD0074344C /* LeagueDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueDetailView.swift; sourceTree = "<group>"; };
 		0432D22830C8790D0074344C /* SportsLeagueModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = SportsLeagueModel.xcdatamodel; sourceTree = "<group>"; };
 		0432D22A30C87BAF0074344C /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		04E0402E30C8FF5100C1C69A /* PlaceholderUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderUser.swift; sourceTree = "<group>"; };
+		04E0403030C909DE00C1C69A /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -192,6 +196,7 @@
 			children = (
 				0432D21B30C85E5D0074344C /* LeagueViewModel.swift */,
 				0432D22330C877360074344C /* LeagueDetailViewModel.swift */,
+				04E0403030C909DE00C1C69A /* SearchViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -212,6 +217,7 @@
 				0432D21130C8500F0074344C /* LeagueResponse.swift */,
 				0432D21F30C872110074344C /* LeagueDetail.swift */,
 				0432D22130C872D00074344C /* LeagueDetailResponse.swift */,
+				04E0402E30C8FF5100C1C69A /* PlaceholderUser.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -377,11 +383,13 @@
 				0432D22630C877AD0074344C /* LeagueDetailView.swift in Sources */,
 				042D948D30C8854A008575CC /* LeagueRepository.swift in Sources */,
 				0432D21E30C868960074344C /* LeagueListView.swift in Sources */,
+				04E0403130C909DE00C1C69A /* SearchViewModel.swift in Sources */,
 				0432D21030C84D4B0074344C /* League.swift in Sources */,
 				0432D22030C872110074344C /* LeagueDetail.swift in Sources */,
 				0432D21830C858070074344C /* APIService.swift in Sources */,
 				0432D1DF30C8466C0074344C /* SportsLeagueBrowserApp.swift in Sources */,
 				0432D22B30C87BAF0074344C /* PersistenceController.swift in Sources */,
+				04E0402F30C8FF5100C1C69A /* PlaceholderUser.swift in Sources */,
 				0432D22430C877360074344C /* LeagueDetailViewModel.swift in Sources */,
 				0432D21A30C858B40074344C /* APIError.swift in Sources */,
 				0432D22930C8790D0074344C /* SportsLeagueModel.xcdatamodeld in Sources */,
