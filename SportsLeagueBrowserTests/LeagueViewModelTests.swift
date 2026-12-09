@@ -5,6 +5,7 @@
 //  Created by Mac on 09/12/26.
 //
 
+
 import CoreData
 import XCTest
 @testable import SportsLeagueBrowser
@@ -12,7 +13,9 @@ import XCTest
 @MainActor
 final class LeagueViewModelTests: XCTestCase {
 
-    func testFetchLeaguesSuccessfully() async {
+    // MARK: - Test 1: Successful Fetch
+
+    func testFetchLeaguesSuccessfully() async throws {
 
         // Arrange
         let mockService = MockNetworkService()
@@ -26,8 +29,11 @@ final class LeagueViewModelTests: XCTestCase {
             )
         ]
 
+        let repository = try await makeInMemoryRepository()
+
         let viewModel = LeagueViewModel(
-            networkService: mockService
+            networkService: mockService,
+            repository: repository
         )
 
         // Act
@@ -44,7 +50,9 @@ final class LeagueViewModelTests: XCTestCase {
         XCTAssertNil(viewModel.errorMessage)
         XCTAssertFalse(viewModel.isLoading)
     }
-    
+
+    // MARK: - Test 2: Network Failure
+
     func testFetchLeaguesFailure() async throws {
 
         // Arrange
@@ -66,15 +74,20 @@ final class LeagueViewModelTests: XCTestCase {
         XCTAssertNotNil(viewModel.errorMessage)
         XCTAssertFalse(viewModel.isLoading)
     }
-    
-    func testFetchLeaguesWithEmptyResponse() async {
+
+    // MARK: - Test 3: Empty Response
+
+    func testFetchLeaguesWithEmptyResponse() async throws {
 
         // Arrange
         let mockService = MockNetworkService()
         mockService.leaguesToReturn = []
 
+        let repository = try await makeInMemoryRepository()
+
         let viewModel = LeagueViewModel(
-            networkService: mockService
+            networkService: mockService,
+            repository: repository
         )
 
         // Act
@@ -85,7 +98,9 @@ final class LeagueViewModelTests: XCTestCase {
         XCTAssertNil(viewModel.errorMessage)
         XCTAssertFalse(viewModel.isLoading)
     }
-    
+
+    // MARK: - In-Memory Core Data
+
     private func makeInMemoryRepository() async throws -> LeagueRepository {
 
         let container = NSPersistentContainer(
@@ -112,6 +127,6 @@ final class LeagueViewModelTests: XCTestCase {
 
         return LeagueRepository(container: container)
     }
-
 }
+
 
