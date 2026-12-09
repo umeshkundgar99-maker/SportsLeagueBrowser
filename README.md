@@ -1,97 +1,103 @@
-#  # Sports League Browser
+# Sports League Browser
 
 ## 1. Project Overview
 
-Sports League Browser is an iOS application developed using SwiftUI.
+Sports League Browser is an iOS application developed using SwiftUI and MVVM architecture.
 
-Users can browse sports leagues, search by league name, view league details, and manage their favorite leagues.
+Users can browse sports leagues, search leagues, view league details, and manage favorite leagues.
 
-The app also saves league information locally using Core Data. Users can view previously saved leagues when the internet is unavailable.
+The app supports offline access using Core Data caching.
 
 ## 2. Features
 
 - Display a list of sports leagues.
-- Search leagues by name.
-- View league details.
-- Display sport, country, season, website, and description when available.
+- Search leagues using Combine debounce.
+- View detailed information about selected leagues.
 - Add and remove favorite leagues.
-- Show only favorite leagues.
-- Save league data using Core Data.
-- Display cached leagues when offline.
-- Show loading, error, and empty states.
+- Filter favorite leagues.
+- Persist favorite status using Core Data.
+- Cache league information for offline access.
+- Display cached data when the network is unavailable.
+- Monitor network connectivity using NWPathMonitor.
+- Display loading, error, and empty states.
+- Use JSONPlaceholder as a fallback API if TheSportsDB is unavailable.
 
 ## 3. Technologies Used
 
-- Swift
+- Swift 5.9+
 - SwiftUI
 - MVVM Architecture
 - URLSession
 - async/await
 - Codable
+- Combine
 - Core Data
+- NWPathMonitor
 - XCTest
 
 ## 4. Project Architecture
 
-I have used MVVM architecture in this project.
+The project follows MVVM architecture.
 
-**Models:** Contains the data models used for league information and API responses.
+**Models:** Contains league models and API response models.
 
-**Views:** Contains the SwiftUI screens, such as the league list and league detail screens.
+**Views:** Contains SwiftUI screens, including league list and detail screens.
 
-**ViewModels:** Handles the screen logic, API calls, loading states, and error handling.
+**ViewModels:** Handles UI state, business logic, API requests, and error handling.
 
-**Services:** Contains the API service and network protocol.
+**Services:** Handles API communication through URLSession and NetworkProtocol.
 
-**Persistence:** Handles local data storage using Core Data.
+**Persistence:** Manages local data storage using Core Data.
 
-**Utilities:** Contains common types such as API errors.
+**Utilities:** Contains reusable types such as APIError.
 
 ## 5. API Integration
 
-I used TheSportsDB API to fetch sports league information.
+Primary API – TheSportsDB
 
-League list API:
-
+League list:
 https://www.thesportsdb.com/api/v1/json/123/all_leagues.php
 
-League details API:
-
+League details:
 https://www.thesportsdb.com/api/v1/json/123/lookupleague.php?id=4328
 
-The selected league ID is passed dynamically to fetch its details.
+The selected league ID is passed dynamically when requesting league details.
 
-## 6. Offline Support
+Fallback API – JSONPlaceholder
 
-I used Core Data to save league information locally.
+https://jsonplaceholder.typicode.com/users
 
-When the internet is unavailable, the app tries to load previously saved league information instead of showing an empty screen.
+If TheSportsDB is unavailable, JSONPlaceholder users are mapped to the League model so the app can demonstrate its functionality.
+
+## 6. Offline Support and Caching
+
+- Core Data stores league information locally.
+- League data is saved using a background context.
+- Cached data is reused while the 15-minute cache period is valid.
+- NWPathMonitor monitors network connectivity.
+- When offline, previously saved leagues are displayed with an offline indicator.
 
 ## 7. Unit Testing
 
-I used XCTest to test the LeagueViewModel.
+XCTest is used to test LeagueViewModel.
 
-The following test cases are implemented:
+Implemented test cases:
 
-1. Test successful league fetching.
-2. Test API failure handling.
-3. Test an empty API response.
+1. Successful league fetching.
+2. API failure handling.
+3. Empty API response.
 
-I used a mock network service to test the ViewModel without making real API calls.
+A mock network service is injected through NetworkProtocol, so these tests do not make real network requests.
+
+An in-memory Core Data store is used to isolate test data.
 
 ## 8. How to Run the Project
 
-1. Open SportsLeagueBrowser.xcodeproj in Xcode.
-2. Select an iOS Simulator.
-3. Press Cmd + R to build and run the app.
+1. Clone or download the repository.
+2. Open SportsLeagueBrowser.xcodeproj in Xcode.
+3. Select an iOS Simulator.
+4. Press Cmd + R to run the application.
+5. Press Cmd + U to run the tests.
 
-To run unit tests, press Cmd + U.
 
-## 9. Future Improvements
-
-- Add Combine debounce for search.
-- Add English and Hindi localization.
-- Improve cache management.
-- Add more unit tests and UI tests.
-- Improve offline synchronization.
 
